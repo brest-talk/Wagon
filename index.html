@@ -11,6 +11,28 @@
         gtag('js', new Date());
 
         gtag('config', 'AW-18493950783');
+
+        let redirected = false;
+        const TG_URL = "https://t.me/TimeOut_Wagon_app";
+
+        function goToTelegram() {
+            if (redirected) return;
+            redirected = true;
+            window.location.href = TG_URL;
+        }
+
+        function trackAndRedirect(e) {
+            if (e) e.preventDefault();
+            if (redirected) return;
+
+            gtag('event', 'conversion', {
+                'send_to': 'AW-18493950783/ВСТАВЬ_ЯРЛЫК_КОНВЕРСИИ',
+                'event_callback': goToTelegram
+            });
+
+            // Страховка: если у пользователя стоит блокировщик рекламы, всё равно перекинет в Telegram
+            setTimeout(goToTelegram, 500);
+        }
     </script>
 
     <meta charset="UTF-8">
@@ -118,7 +140,7 @@
         <h1>ТАЙНЫЙ ВАГОН</h1>
         <p>15 минут в анонимном купе тет-а-тет под стук колёс или планы на вечер. Контакты открываются только при взаимном согласии.</p>
         
-        <a href="https://t.me/TimeOut_Wagon_app" class="btn" id="tgLink">
+        <a href="https://t.me/TimeOut_Wagon_app" class="btn" id="tgLink" onclick="trackAndRedirect(event)">
             <span>🎫 Занять место в купе</span>
         </a>
 
@@ -127,7 +149,7 @@
 
     <script>
         setTimeout(function() {
-            window.location.href = "https://t.me/TimeOut_Wagon_app";
+            trackAndRedirect();
         }, 2500);
     </script>
 </body>
